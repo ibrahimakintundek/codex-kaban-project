@@ -1,0 +1,108 @@
+@import "tailwindcss";
+
+:root {
+  --background: #f6f8fb;
+  --foreground: #032147;
+  --accent-yellow: #ecad0a;
+  --blue-primary: #209dd7;
+  --purple-secondary: #753991;
+  --gray-text: #888888;
+}
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --font-sans: var(--font-geist-sans);
+  --font-mono: var(--font-geist-mono);
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  background: var(--background);
+}
+
+body {
+  background: var(--background);
+  color: var(--foreground);
+  font-family: var(--font-geist-sans), Arial, Helvetica, sans-serif;
+}
+
+button,
+input,
+textarea {
+  font: inherit;
+}
+
+button {
+  cursor: pointer;
+}
+
+button:disabled {
+  cursor: not-allowed;
+}
+
+::selection {
+  background: rgba(236, 173, 10, 0.25);
+}
+
+.icon-button,
+.card-icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 6px;
+  transition:
+    background-color 160ms ease,
+    color 160ms ease,
+    box-shadow 160ms ease;
+}
+
+.icon-button {
+  height: 32px;
+  width: 32px;
+}
+
+.card-icon {
+  min-height: 28px;
+  width: 28px;
+}
+
+.icon-button:focus-visible,
+.card-icon:focus-visible {
+  outline: none;
+  box-shadow: 0 0 0 3px rgba(32, 157, 215, 0.22);
+}
+
+.kanban-scroll {
+  scrollbar-color: rgba(32, 157, 215, 0.45) rgba(3, 33, 71, 0.08);
+  scrollbar-width: thin;
+}
+
+.kanban-scroll::-webkit-scrollbar {
+  height: 12px;
+}
+
+.kanban-scroll::-webkit-scrollbar-track {
+  background: rgba(3, 33, 71, 0.08);
+  border-radius: 999px;
+}
+
+.kanban-scroll::-webkit-scrollbar-thumb {
+  background: rgba(32, 157, 215, 0.5);
+  border: 3px solid rgba(3, 33, 71, 0.08);
+  border-radius: 999px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    scroll-behavior: auto !important;
+    transition-duration: 0.01ms !important;
+  }
+}
